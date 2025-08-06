@@ -1,0 +1,28 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "build": "pnpm exec esbuild index.ts --bundle --platform=node --target=node20 --outdir=dist --external:@aws-sdk/*",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.859.0",
+    "@aws-sdk/lib-dynamodb": "^3.859.0",
+    "axios": "^1.11.0",
+    "hono": "^4.8.12",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "@aws-cdk/aws-lambda-python-alpha": "^2.208.0-alpha.0",
+    "@types/aws-lambda": "^8.10.152",
+    "@types/axios": "^0.9.36",
+    "@types/uuid": "^10.0.0",
+    "esbuild": "^0.25.8",
+    "typescript": "^5.9.2"
+  }
+}

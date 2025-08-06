@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h1>API Test</h1>
+    <button onclick="testApi()">Test API</button>
+    <pre id="result"></pre>
+    
+    <script>
+    async function testApi() {
+        const resultEl = document.getElementById('result');
+        resultEl.textContent = 'Testing...';
+        
+        try {
+            // Test 1: Direct API Gateway
+            const response1 = await fetch('https://exe1732rd7.execute-api.ap-northeast-1.amazonaws.com/api/todos', {
+                headers: {
+                    'x-user-id': 'test'
+                }
+            });
+            const data1 = await response1.json();
+            resultEl.textContent += '\n\nDirect API Gateway:\n' + JSON.stringify(data1, null, 2);
+            
+            // Test 2: Through CloudFront
+            const response2 = await fetch('/api/todos', {
+                headers: {
+                    'x-user-id': 'test'
+                }
+            });
+            const contentType = response2.headers.get('content-type');
+            resultEl.textContent += '\n\nCloudFront Response Content-Type: ' + contentType;
+            
+            if (contentType && contentType.includes('json')) {
+                const data2 = await response2.json();
+                resultEl.textContent += '\nCloudFront Data:\n' + JSON.stringify(data2, null, 2);
+            } else {
+                const text = await response2.text();
+                resultEl.textContent += '\nCloudFront returned HTML:\n' + text.substring(0, 200) + '...';
+            }
+        } catch (error) {
+            resultEl.textContent += '\n\nError: ' + error.message;
+        }
+    }
+    </script>
+</body>
+</html>
